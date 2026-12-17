@@ -1,0 +1,18 @@
+const assert = require('assert');
+const { filterHeroes, roleDistribution, synergyNotes, enhanceCost, farmPlan, tierShareText } = require('../assets/js/logic.js');
+const data = require('../data/heroes.json');
+const heroes = data.heroes;
+assert(heroes.length >= 12, 'sample heroes >= 12');
+assert(filterHeroes(heroes, '레이', '', '', '').length >= 2);
+assert(filterHeroes(heroes, '', '불', '', '').every(h => h.element === '불'));
+assert(filterHeroes(heroes, '', '', '마법형', '전설').every(h => h.role === '마법형' && h.grade === '전설'));
+const deck = [heroes[0], heroes[1], heroes[2], heroes[3], null];
+assert.strictEqual(Object.values(roleDistribution(deck)).reduce((a, b) => a + b, 0), 4);
+assert(synergyNotes([null, null, null, null, null]).length >= 2);
+const magic = heroes.filter(h => h.role === '마법형').slice(0, 3);
+assert(synergyNotes([...magic, heroes[2], heroes[3]]).some(n => n.includes('마법형 3명')));
+assert.strictEqual(enhanceCost(0, 1, 10000, 1.25), 10000);
+assert(enhanceCost(0, 15, 10000, 1.25) > enhanceCost(0, 5, 10000, 1.25));
+assert.deepStrictEqual(farmPlan(300, 6, 1.5, 1000), { runs: 50, minutes: 75, exp: 50000, leftoverKeys: 0 });
+assert.strictEqual(tierShareText({ S: ['이브'], A: [] }), 'S: 이브\nA: -');
+console.log('ALL TESTS PASS (' + heroes.length + ' heroes)');

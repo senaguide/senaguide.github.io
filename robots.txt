@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://senaguide.github.io/sitemap.xml
