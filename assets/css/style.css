@@ -44,3 +44,11 @@ footer{color:var(--muted);font-size:12px;line-height:1.7;padding:28px 2px;border
 @media(min-width:900px){.bottom{display:none}.wrap{padding-bottom:40px}}
 article.guide{line-height:1.85;font-size:16px}article.guide h2{margin-top:32px}article.guide li{margin:6px 0}
 .poll-opt{display:block;width:100%;text-align:left;background:#121218;color:var(--text);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:8px 0;cursor:pointer}
+.tier-unknown{background:#3a3a48;color:#c9c9d4}.tier-limited{background:#6b1f4d;color:#ffd7ec}
+.btn.small{display:inline-block;padding:7px 12px;font-size:13px;border-radius:10px}
+.deck-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:8px}@media(min-width:760px){.deck-grid{grid-template-columns:1fr 1fr}}
+.deck-card p{color:#c6c6d0;font-size:14px;line-height:1.65;margin:8px 0}
+.deck-card .deck-names{font-size:15px;line-height:2}
+.hero-link{background:#1e1e28;border:1px solid #343442;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.hero-link:hover{border-color:var(--accent)}
+article.guide table{margin:14px 0}article.guide .notice{margin:16px 0}
